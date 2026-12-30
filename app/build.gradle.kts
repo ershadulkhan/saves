@@ -54,7 +54,7 @@ sealed class Version(
 val currentVersion: Version = Version.Stable(
     versionMajor = 1,
     versionMinor = 1,
-    versionPatch = 5,
+    versionPatch = 6,
 )
 
 val keystorePropertiesFile: File = rootProject.file("keystore.properties")
@@ -87,7 +87,7 @@ android {
         applicationId = "app.saves"
         minSdk = 26
         targetSdk = 34
-        versionCode = 10150
+        versionCode = 10160
 
         if (splitApks) {
             splits {
@@ -217,6 +217,7 @@ dependencies {
 
     //Coil (For Jetpack Compose)
     implementation(libs.coil.kt.compose)
+    implementation(libs.coil.kt.video)
 
     //Serialization
     implementation(libs.kotlinx.serialization.json)

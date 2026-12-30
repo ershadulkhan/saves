@@ -16,6 +16,7 @@ import android.os.IBinder
 import androidx.core.content.getSystemService
 import coil.ImageLoader
 import coil.ImageLoaderFactory
+import coil.decode.VideoFrameDecoder
 import com.google.android.material.color.DynamicColors
 import com.junkfood.seal.ui.page.settings.directory.Directory
 import com.junkfood.seal.util.AUDIO_DIRECTORY
@@ -47,7 +48,9 @@ import java.io.File
 @HiltAndroidApp
 class App : Application(), ImageLoaderFactory {
     /** Thumbnails stay in the cache after the site's link expires */
-    override fun newImageLoader() = ImageLoader.Builder(this).respectCacheHeaders(false).build()
+    override fun newImageLoader() = ImageLoader.Builder(this).respectCacheHeaders(false)
+        // Imported entries whose link has expired use a frame of the video file
+        .components { add(VideoFrameDecoder.Factory()) }.build()
 
     override fun onCreate() {
         super.onCreate()

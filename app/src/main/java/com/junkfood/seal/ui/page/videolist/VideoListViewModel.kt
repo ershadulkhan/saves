@@ -36,7 +36,8 @@ class VideoListViewModel @Inject constructor() : ViewModel() {
     private val _mediaInfoFlow = DatabaseUtil.getDownloadHistoryFlow()
 
     val videoListFlow: Flow<List<DownloadedVideoInfo>> =
-        _mediaInfoFlow.map { it.reversed().sortedBy { info -> info.filterByType() } }
+        _mediaInfoFlow.map { it.reversed().sortedByDescending { info -> info.downloadTime }
+            .sortedBy { info -> info.filterByType() } }
 
     val searchedVideoListFlow = videoListFlow.combine(stateFlow) { list, state ->
         if (!state.isSearching || state.searchText.isBlank()) list
